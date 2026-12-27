@@ -20,8 +20,6 @@ namespace filter_multilangenhanced\privacy;
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * Privacy Subsystem for filter_enhancedmultilang implementing null_provider.
  *
