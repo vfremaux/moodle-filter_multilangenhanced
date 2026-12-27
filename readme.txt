@@ -56,4 +56,8 @@ One example in action:
     - And, in Spanish, it will print:
         Hola!
         This text is common for every language because it's out from any lang block.
-    
+
+=============== 2025043000 (X.X.0002) :
+
+Coding style: the PSR12 operator spacing rules are now disabled at the top of the PHP files, as string concatenations are
+written without spaces. No functional change.

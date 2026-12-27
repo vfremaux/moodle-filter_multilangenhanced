@@ -16,6 +16,10 @@
 
 namespace filter_multilangenhanced;
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 /**
  * Implementation of the Moodle filter API for the Multi-lang filter.
  *
@@ -37,7 +41,7 @@ namespace filter_multilangenhanced;
  */
 class text_filter extends \core_filters\text_filter {
 
-    public function filter($text, array $options = array()) {
+    public function filter($text, array $options = []) {
         global $CFG;
 
         $config = get_config('filter_multilangenhanced');
@@ -52,7 +56,7 @@ class text_filter extends \core_filters\text_filter {
         static $parentcache;
 
         if (!isset($parentcache)) {
-            $parentcache = array();
+            $parentcache = [];
         }
 
         if (!array_key_exists($mylang, $parentcache)) {
@@ -62,7 +66,7 @@ class text_filter extends \core_filters\text_filter {
             $parentlang = $parentcache[$mylang];
         }
 
-        $mylangs = array($mylang, $parentlang);
+        $mylangs = [$mylang, $parentlang];
 
         /*
          * This rewritting is stronger then original multilang filter, although probably
@@ -84,7 +88,7 @@ class text_filter extends \core_filters\text_filter {
         $input = $text;
 
         // Reuse the original setting !
-        if (empty($CFG->filter_multilang_force_old) and !empty($CFG->filter_multilang_converted)) {
+        if (empty($CFG->filter_multilang_force_old) && !empty($CFG->filter_multilang_converted)) {
 
             // New syntax.
             $outbuffer = '';
@@ -174,7 +178,7 @@ class text_filter extends \core_filters\text_filter {
         $text = str_replace('%WWWROOT%', $CFG->wwwroot, $text);
 
         if ($groupid = groups_get_course_group($COURSE)) {
-            $group = $DB->get_record('groups', array('id' => $groupid));
+            $group = $DB->get_record('groups', ['id' => $groupid]);
             if ($group) {
                 $text = str_replace('%GID%', $group->id, $text);
                 $text = str_replace('%GNAME%', $group->name, $text);
@@ -200,7 +204,7 @@ class text_filter extends \core_filters\text_filter {
         static $parentcache;
 
         if (!isset($parentcache)) {
-            $parentcache = array();
+            $parentcache = [];
         }
         if (!array_key_exists($mylang, $parentcache)) {
             $parentlang = get_string('parentlanguage');
