@@ -18,7 +18,6 @@
  * Version details.
  *
  * @package     filter_multilangenhanced
- * @category    filter
  * @author      Valery Fremaux <valery.fremaux@gmail.com>
  * @copyright   2008 onwards Valery Fremaux (http://www.mylearningfactory.com)
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -38,4 +37,4 @@ $plugin->maturity = MATURITY_STABLE;
 $plugin->supported = [405, 405];
 
 // Non moodle attributes.
-$plugin->codeincrement = '4.5.0003';
+$plugin->codeincrement = '4.5.0004';

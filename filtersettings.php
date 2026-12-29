@@ -15,10 +15,12 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Filtersettings of the filter_multilangenhanced plugin.
+ *
  * @package     filter_multilangenhanced
  * @author      Valery Fremaux <valery.fremaux@gmail.com>
- * @category    filter
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright  2018 Andrew Nicols <andrew@nicols.co.uk>
  */
 
 defined('MOODLE_INTERNAL') || die;

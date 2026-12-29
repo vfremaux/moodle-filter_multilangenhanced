@@ -14,14 +14,22 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
+/**
+ * Language strings of the filter_multilangenhanced plugin.
+ *
+ * @package filter_multilangenhanced
+ * @copyright  2018 Andrew Nicols <andrew@nicols.co.uk>
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 // Privacy.
-$string['privacy:metadata'] = "The Multilang enhanced filter does not store any data belonging to users";
-
+$string['configreplaceglobals'] = 'Replace global contextual variables';
 $string['filtername'] = 'Enhanced multilang';
 $string['multilangenchanced'] = 'Enhanced multilang';
 $string['parentlanguage'] = 'Parent language';
-$string['configreplaceglobals'] = 'Replace global contextual variables';
+$string['privacy:metadata'] = "The Multilang enhanced filter does not store any data belonging to users";
+

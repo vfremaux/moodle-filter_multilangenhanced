@@ -19,6 +19,7 @@ namespace filter_multilangenhanced;
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 /**
  * Implementation of the Moodle filter API for the Multi-lang filter.
@@ -37,10 +38,22 @@ namespace filter_multilangenhanced;
  * Following new syntax is not compatible with old one:
  *   <span lang="XX" class="multilang">one lang</span><span lang="YY" class="multilang">another language</span>
  *
- * @package    filter_multilang
+ * @package    filter_multilangenhanced
+ * @copyright  2018 Andrew Nicols <andrew@nicols.co.uk>
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class text_filter extends \core_filters\text_filter {
 
+    /**
+     * Filter.
+     * @param string $text
+     * @param array $options
+     * @return mixed
+     * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+     * @SuppressWarnings(PHPMD.NPathComplexity)
+     * @SuppressWarnings(PHPMD.ExcessiveMethodLength)
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
+     */
     public function filter($text, array $options = []) {
         global $CFG;
 
@@ -84,8 +97,6 @@ class text_filter extends \core_filters\text_filter {
         if (!empty($config->replaceglobals)) {
             $text = $this->replace_globals($text);
         }
-
-        $input = $text;
 
         // Reuse the original setting !
         if (empty($CFG->filter_multilang_force_old) && !empty($CFG->filter_multilang_converted)) {
@@ -155,12 +166,18 @@ class text_filter extends \core_filters\text_filter {
             }
         } else {
             $search1 = '/(<lang\s+language="[a-zA-Z0-9_-]*"[^>]*?'.'>.*?<\/lang\s*>)/is';
-            $outbuffer = preg_replace_callback($search1, ['filter_multilangenhanced\text_filter', 'multilangenhanced_filter_lang_impl'], $text);
+            $callback = ['filter_multilangenhanced\text_filter', 'multilangenhanced_filter_lang_impl'];
+            $outbuffer = preg_replace_callback($search1, $callback, $text);
         }
 
         return $outbuffer;
     }
 
+    /**
+     * Replace globals.
+     * @param string $text
+     * @return mixed
+     */
     protected function replace_globals($text) {
         global $CFG, $COURSE, $SITE, $USER, $DB;
 
@@ -220,7 +237,7 @@ class text_filter extends \core_filters\text_filter {
             return $langblock[0];
         }
 
-        $langlist = array();
+        $langlist = [];
         foreach ($rawlanglist[1] as $index => $lang) {
             $lang = str_replace('-', '_', strtolower($lang)); // Normalize languages.
             $langlist[$lang] = $rawlanglist[2][$index];
