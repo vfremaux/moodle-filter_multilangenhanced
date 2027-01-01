@@ -43,7 +43,6 @@ namespace filter_multilangenhanced;
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class text_filter extends \core_filters\text_filter {
-
     /**
      * Filter.
      * @param string $text
@@ -100,7 +99,6 @@ class text_filter extends \core_filters\text_filter {
 
         // Reuse the original setting !
         if (empty($CFG->filter_multilang_force_old) && !empty($CFG->filter_multilang_converted)) {
-
             // New syntax.
             $outbuffer = '';
             $searchstart = '/^(.*?)<(span|div)[^>]+lang="([a-zA-Z0-9_-]+)"[^>]*>(.*)$/si';

@@ -32,4 +32,3 @@ $string['filtername'] = 'Enhanced multilang';
 $string['multilangenchanced'] = 'Enhanced multilang';
 $string['parentlanguage'] = 'Parent language';
 $string['privacy:metadata'] = "The Multilang enhanced filter does not store any data belonging to users";
-

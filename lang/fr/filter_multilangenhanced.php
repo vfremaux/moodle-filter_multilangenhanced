@@ -31,5 +31,3 @@ $string['filtername'] = 'Contenus multilingue (amélioré)';
 $string['multilangenchanced'] = 'Contenus multilingue (amélioré)';
 $string['parentlanguage'] = 'Langue mère';
 $string['privacy:metadata'] = 'Le plugin Filtre Multilangue Amélioré ne stocke pas de données personnelles.';
-
-
